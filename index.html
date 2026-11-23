@@ -1,224 +1,631 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ulsidae's blog</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Emploi du Pli</title>
 
-    body {
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      overflow: hidden;
-      background-color: #08080c;
-      position: relative;
-    }
+<style>
+:root {
+  --paper: #eee9dc;
+  --ink: #35332d;
+  --muted: #817b6e;
+  --line: #c9c1b1;
+  --accent: #9b7950;
+}
 
-    body::before,
-    body::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.6;
-      animation: floatBg 20s infinite alternate ease-in-out;
-      pointer-events: none;
-    }
+* { box-sizing: border-box; }
 
-    body::before {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(64, 84, 178, 0.4) 0%, rgba(15, 23, 42, 0) 70%);
-      top: -10%;
-      left: 15%;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 15%, #333640, transparent 65%),
+    #17191f;
+  color: #eee;
+  font-family: "Noto Sans KR", sans-serif;
+  overflow-x: hidden;
+}
 
-    body::after {
-      width: 700px;
-      height: 700px;
-      background: radial-gradient(circle, rgba(13, 148, 136, 0.25) 0%, rgba(15, 23, 42, 0) 70%);
-      bottom: -15%;
-      right: 10%;
-      animation-delay: -10s;
-    }
+header {
+  text-align: center;
+  padding: 25px 15px 10px;
+}
 
-    @keyframes floatBg {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-      50% {
-        transform: translate(80px, 50px) scale(1.15);
-      }
-      100% {
-        transform: translate(-60px, -40px) scale(0.95);
-      }
-    }
+header .sub {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c9aa7d;
+  line-height: 1.7;
+}
 
-    .login-container {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
+header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 5vw, 46px);
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
 
-    .user-avatar {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.1);
-    }
+.toolbar {
+  width: min(960px, 94vw);
+  margin: 8px auto 14px;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
 
-    .user-name {
-      color: #ffffff;
-      font-size: 1.5rem;
-      font-weight: 300;
-      letter-spacing: 1px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    }
+button {
+  flex: 1;
+  min-width: 0;
+  background: #292c34;
+  border: 1px solid #555967;
+  color: #eee;
+  padding: 10px 8px;
+  font-size: 10px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: .25s;
+  border-radius: 3px;
+}
 
-    .btn-login {
-      position: relative;
-      width: 220px;
-      padding: 12px 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 8px;
-      color: #ffffff;
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 2px;
-      cursor: pointer;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      transition: all 0.3s ease;
-      overflow: hidden;
-    }
+button:hover,
+button.active {
+  background: #c3a77e;
+  color: #222;
+  border-color: #c3a77e;
+}
 
-    .btn-login:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
-      transform: translateY(-2px);
-    }
+.status {
+  text-align: center;
+  font-size: 10px;
+  color: #c5b18f;
+  letter-spacing: 2px;
+  margin: 10px 0 16px;
+}
 
-    .btn-login:active {
-      transform: translateY(0);
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
-    }
+.stage {
+  width: min(960px, 94vw);
+  margin: 0 auto 20px;
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+  touch-action: pan-y;
+}
 
-    .btn-login::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.25),
-        transparent
-      );
-      transition: 0.5s;
-    }
+.sheet {
+  width: 100%;
+  aspect-ratio: 1.55 / 1;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+  filter: drop-shadow(0 30px 30px #0008);
+}
 
-    .btn-login:hover::before {
-      left: 100%;
-    }
+/* Initial single-panel view */
 
-    .lang-selector {
-      position: absolute;
-      bottom: 40px;
-      right: 40px;
-      z-index: 10;
-      display: flex;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 20px;
-      padding: 4px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
+.sheet.single-panel {
+  width: min(100%, 320px);
+  aspect-ratio: 0.516 / 1;
+  margin: 0 auto;
+}
 
-    .lang-btn {
-      background: transparent;
-      border: none;
-      color: rgba(255, 255, 255, 0.5);
-      padding: 6px 14px;
-      border-radius: 16px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
+.sheet.single-panel .leaf.left {
+  left: 0;
+  width: 100%;
+  transform: none;
+  z-index: 2;
+}
 
-    .lang-btn.active {
-      background: rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
+.sheet.single-panel .leaf.center,
+.sheet.single-panel .leaf.right {
+  display: none;
+}
 
-    .lang-btn:hover:not(.active) {
-      color: rgba(255, 255, 255, 0.8);
-    }
-  </style>
+/* Brochure structure */
+
+.leaf {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 33.333333%;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.2,.7,.2,1);
+  z-index: 1;
+}
+
+.leaf.left {
+  left: 0;
+  transform-origin: right center;
+}
+
+.leaf.center {
+  left: 33.333333%;
+  z-index: 0;
+}
+
+.leaf.right {
+  left: 66.666666%;
+  transform-origin: left center;
+}
+
+.leaf-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .8s ease;
+}
+
+.sheet.backside .leaf-inner {
+  transform: rotateY(180deg);
+}
+
+.panel-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(#766c5710 .7px, transparent .7px),
+    linear-gradient(110deg, #ffffff25, transparent 40%, #8a7c6010);
+  background-size: 5px 5px, 100% 100%;
+  padding: clamp(12px, 2.4vw, 27px);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 90%,
+    #756a521b 100%
+  );
+}
+
+.panel-face.back {
+  transform: rotateY(180deg);
+  background-color: #e9e3d5;
+}
+
+.leaf.left .panel-face::before,
+.leaf.right .panel-face::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.leaf.left .panel-face::before {
+  right: 0;
+  background: linear-gradient(90deg, transparent, #554b382b);
+}
+
+.leaf.right .panel-face::before {
+  left: 0;
+  background: linear-gradient(90deg, #554b382b, transparent);
+}
+
+.sheet.folded .leaf.left {
+  transform: rotateY(180deg);
+  z-index: 5;
+}
+
+.sheet.folded .leaf.right {
+  transform: rotateY(-180deg);
+  z-index: 4;
+}
+
+/* Panel content */
+
+.panel-number {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 3px;
+}
+
+.panel-title {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(16px, 2.4vw, 30px);
+  line-height: 1.2;
+  margin: 16px 0 12px;
+  overflow-wrap: anywhere;
+}
+
+.panel-subtitle {
+  font-size: clamp(8px, 1vw, 11px);
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.panel-image {
+  width: 100%;
+  height: 42%;
+  object-fit: cover;
+  margin: 15px 0;
+  filter: saturate(.8);
+}
+
+.panel-body {
+  font-size: clamp(8px, 1vw, 12px);
+  line-height: 1.9;
+  color: #575349;
+  word-break: keep-all;
+}
+
+.panel-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+/* Cover */
+
+.cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .8;
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #171710cc, #17171022);
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  color: #fff;
+}
+
+.cover-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(22px, 3vw, 39px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cover-content p {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.cover-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #d8c29e;
+}
+
+/* Fold guides */
+
+.fold-guide {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 1px;
+  z-index: 8;
+  pointer-events: none;
+  border-left: 1px dashed #776d5d77;
+}
+
+.guide-one { left: 33.333%; }
+.guide-two { left: 66.666%; }
+
+.sheet.folded .fold-guide,
+.sheet.single-panel .fold-guide {
+  opacity: 0;
+}
+
+.stage-note {
+  text-align: center;
+  color: #888d99;
+  font-size: 10px;
+  margin: 12px 0 35px;
+}
+
+@media(max-width: 600px) {
+  header { padding-top: 20px; }
+
+  header .sub {
+    letter-spacing: 1px;
+    font-size: 9px;
+  }
+
+  .stage { width: 96vw; }
+
+  .toolbar {
+    width: 96vw;
+    gap: 4px;
+  }
+
+  button {
+    padding: 9px 4px;
+    font-size: 9px;
+  }
+
+  .sheet.single-panel {
+    width: min(100%, 320px);
+  }
+
+  .panel-face { padding: 8px; }
+  .panel-image { height: 30%; margin: 7px 0; }
+  .panel-title { margin: 9px 0; }
+  .panel-body { line-height: 1.55; }
+}
+</style>
 </head>
+
 <body>
 
-  <div class="login-container">
-    <img src="https://avatars.githubusercontent.com/u/249910343?v=4" alt="User Profile" class="user-avatar">
-    <div class="user-name" id="userName">WELCOME!</div>
-    <button type="button" class="btn-login" id="signInBtn">VISIT PAGE</button>
+<header>
+  <div class="sub">
+    I had no idea what to do with my GitHub Pages, so... I made myself a brochure! 😂
   </div>
+  <h1>L'Emploi du Pli</h1>
+</header>
 
-  <div class="lang-selector">
-    <button type="button" class="lang-btn active" data-lang="en">EN</button>
-    <button type="button" class="lang-btn" data-lang="fr">FR</button>
+<div class="toolbar">
+  <button id="foldBtn" onclick="toggleFold()">Unfold / Fold</button>
+  <button onclick="toggleSide()">Front / Back</button>
+  <button onclick="resetSheet()">Reset</button>
+  <button onclick="rotateSheet()">Flip Everything. Even the Text.</button>
+</div>
+
+<div class="status" id="status">INSIDE · PANEL 04</div>
+
+<div class="stage" id="stage">
+  <div class="sheet single-panel backside" id="sheet">
+
+    <div class="leaf left">
+      <div class="leaf-inner">
+        <div class="panel-face front" id="front0"></div>
+        <div class="panel-face back" id="back0"></div>
+      </div>
+    </div>
+
+    <div class="leaf center">
+      <div class="leaf-inner">
+        <div class="panel-face front" id="front1"></div>
+        <div class="panel-face back" id="back1"></div>
+      </div>
+    </div>
+
+    <div class="leaf right">
+      <div class="leaf-inner">
+        <div class="panel-face front" id="front2"></div>
+        <div class="panel-face back" id="back2"></div>
+      </div>
+    </div>
+
+    <div class="fold-guide guide-one"></div>
+    <div class="fold-guide guide-two"></div>
+
   </div>
+</div>
 
-  <script>
-    let currentLang = 'en';
+<div class="stage-note">
+  DRAG TO ROTATE · INTERACT WITH THE BROCHURE
+</div>
 
-    const langBtns = document.querySelectorAll('.lang-btn');
-    const userName = document.getElementById('userName');
-    const signInBtn = document.getElementById('signInBtn');
+<script>
+const brochure = {
+  outside: [
+    {
+      number: "01",
+      title: "THE CANDIDATE",
+      subtitle: "",
+      image: "img/image-1.jpg",
+      body: "\"Not just looking for a position. Looking for a purpose.\"",
+      footer: ""
+    },
+    {
+      number: "02",
+      title: "THE JOURNEY",
+      subtitle: "",
+      image: "img/image-2.jpg",
+      body: "Building experience. Expanding perspectives.",
+      footer: ""
+    },
+    {
+      number: "03",
+      title: "THE VISION",
+      subtitle: "3. PM, QA Engineer",
+      image: "img/image-3.jpg",
+      body: "Product Management,\n Project Management,\n Quality Assurance Engineering",
+      footer: ""
+    }
+  ],
 
-    langBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        langBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentLang = btn.getAttribute('data-lang');
+  inside: [
+    {
+      number: "04",
+      title: "永遠",
+      subtitle: "永遠の公約、終わらない攻略。",
+      image: "img/image-4.jpg",
+      body: "Your Next Candidate. Your Next Colleague.\n 公約は守るもの。目標は攻略するもの。",
+      footer: "· Cast your vote. Send an offer."
+    },
+    {
+      number: "05",
+      title: "自分を問う。",
+      subtitle: "[ 候補者本人による自己審査 ]",
+      image: "img/image-5.jpg",
+      body: "\"Il est presque obsessionnel lorsqu'il s'agit de ses centres d'intérêt.\n C’est sans doute l’une de ses plus grandes qualités.\n Lorsqu’il estime qu’une chose est nécessaire, il trouve un moyen légal de la mener à bien.\"\n[彼は興味のあることには、とことん夢中になります。それが彼の長所です。必要とあらば、合法的な手段でやり遂げます。]",
+      footer: "· Self-reviewed. Surprisingly approved."
+    },
+    {
+      number: "06",
+      title: "",
+      image: "img/image-1.jpg",
+      subtitle: "この一票（オファー）が、未来を変える。",
+      body: "ご覧いただき、ありがとうございました。",
+      footer: "· THANK YOU FOR YOUR CONSIDERATION."
+    }
+  ]
+};
 
-        if (currentLang === 'en') {
-          userName.textContent = 'WELCOME!';
-          signInBtn.textContent = 'VISIT PAGE';
-        } else if (currentLang === 'fr') {
-          userName.textContent = 'BIENVENUE !';
-          signInBtn.textContent = 'VISITER LA PAGE';
-        }
-      });
-    });
+function renderPanel(data, isCover = false) {
+  if (isCover) {
+    return `
+      <img class="cover-image" src="${data.image}" alt="${data.title}">
+      <div class="cover-overlay"></div>
+      <div class="cover-content">
+        <div class="cover-label">${data.subtitle}</div>
+        <h2>${data.title}</h2>
+        <p>${data.body}</p>
+      </div>
+    `;
+  }
 
-    signInBtn.addEventListener('click', () => {
-      if (currentLang === 'en') {
-        window.location.href = 'https://ulsidae.github.io/ulsidae/docs/blog';
-      } else if (currentLang === 'fr') {
-        window.location.href = 'https://ulsidae.github.io/ulsidae/docs/blogue';
-      }
-    });
-  </script>
+  return `
+    <div class="panel-number">${data.number} / 06</div>
+    <div class="panel-title">${data.title}</div>
+    <div class="panel-subtitle">${data.subtitle}</div>
+    <img class="panel-image" src="${data.image}" alt="${data.title}">
+    <div class="panel-body">${data.body}</div>
+    <div class="panel-footer">${data.footer}</div>
+  `;
+}
+
+function renderAll() {
+  brochure.outside.forEach((item, i) => {
+    document.getElementById("front" + i).innerHTML =
+      renderPanel(item, i === 2);
+  });
+
+  brochure.inside.forEach((item, i) => {
+    document.getElementById("back" + i).innerHTML =
+      renderPanel(item);
+  });
+}
+
+const sheet = document.getElementById("sheet");
+const stage = document.getElementById("stage");
+const statusText = document.getElementById("status");
+const foldBtn = document.getElementById("foldBtn");
+
+let isFolded = false;
+let isBack = true;
+let rotation = 0;
+let singlePanel = true;
+
+function updateStatus() {
+  if (singlePanel) {
+    statusText.textContent = "INSIDE · PANEL 04";
+  } else {
+    statusText.textContent =
+      (isBack ? "INSIDE" : "OUTSIDE") +
+      " · " +
+      (isFolded ? "FOLDED" : "FULLY OPEN");
+  }
+
+  foldBtn.classList.toggle("active", isFolded);
+}
+
+function toggleFold() {
+  if (singlePanel) {
+    singlePanel = false;
+    sheet.classList.remove("single-panel");
+    updateStatus();
+    return;
+  }
+
+  isFolded = !isFolded;
+  sheet.classList.toggle("folded", isFolded);
+  updateStatus();
+}
+
+function toggleSide() {
+  if (singlePanel) {
+    singlePanel = false;
+    sheet.classList.remove("single-panel");
+  }
+
+  isBack = !isBack;
+  sheet.classList.toggle("backside", isBack);
+  updateStatus();
+}
+
+function resetSheet() {
+  isFolded = false;
+  isBack = true;
+  singlePanel = true;
+  rotation = 0;
+
+  sheet.classList.remove("folded");
+  sheet.classList.add("single-panel", "backside");
+  sheet.style.transform = "";
+
+  updateStatus();
+}
+
+function rotateSheet() {
+  rotation += 180;
+  sheet.style.transform =
+    `rotateX(5deg) rotateY(${rotation}deg)`;
+}
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let currentX = 0;
+let currentY = 0;
+
+stage.addEventListener("pointerdown", e => {
+  if (e.target.closest("button")) return;
+
+  dragging = true;
+  startX = e.clientX;
+  startY = e.clientY;
+
+  stage.setPointerCapture(e.pointerId);
+});
+
+stage.addEventListener("pointermove", e => {
+  if (!dragging) return;
+
+  currentY = Math.max(-35, Math.min(35,
+    (e.clientX - startX) * 0.12
+  ));
+
+  currentX = Math.max(-15, Math.min(15,
+    (e.clientY - startY) * -0.08
+  ));
+
+  sheet.style.transform =
+    `rotateX(${currentX}deg) rotateY(${rotation + currentY}deg)`;
+});
+
+function stopDragging() {
+  dragging = false;
+}
+
+stage.addEventListener("pointerup", stopDragging);
+stage.addEventListener("pointercancel", stopDragging);
+stage.addEventListener("lostpointercapture", stopDragging);
+
+renderAll();
+updateStatus();
+</script>
 
 </body>
 </html>
